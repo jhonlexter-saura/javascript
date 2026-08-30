@@ -10,19 +10,24 @@
 //     .then(data => console.log(data.id))
 //     .catch(error => console.error("Error fetching data:", error));
 
-async function fetchPokemonData(pokemonName) {
+
+
+async function fetchPokemonData() {
     try {
+        const pokemonName = document.getElementById("pokemonName").value.toLowerCase();
         const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonName}`);
         if (!response.ok) {
             throw new Error("Could not fetch data from the API");   
         }
 
         const data = await response.json();
-        console.log(data.name);
+        const pokemonSprite = data.sprites.front_default;
+        const pokemonImage = document.getElementById("pokemonSprite");
+        
+        pokemonImage.src = pokemonSprite;
+        pokemonImage.style.display = "block";
     }
     catch (error) {
         console.error("Error fetching data:", error);
     }
 }
-
-fetchPokemonData("charizard");
